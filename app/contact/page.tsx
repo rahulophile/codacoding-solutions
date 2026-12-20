@@ -32,10 +32,51 @@ export default function ContactPage() {
     );
   };
 
+  const buildEmailLinks = () => {
+    const servicesList = [
+      ...selectedServices,
+      ...(otherService.trim() ? [`Other: ${otherService.trim()}`] : []),
+    ];
+
+    const subject = `Free Consultation Request from ${name || "New Client"}`;
+    const body = [
+      `Name: ${name || "N/A"}`,
+      `Email: ${email || "N/A"}`,
+      `Phone No.: ${phoneNumber || "N/A"}`,
+      `Website / Social Link: ${url || "N/A"}`,
+      `Domain / Expertise: ${domain || "N/A"}`,
+      `Interested Services: ${servicesList.length > 0 ? servicesList.join(", ") : "N/A"}`,
+      `Budget: ${budget || "N/A"}`,
+      ``,
+      `Message:`,
+      `${message || "N/A"}`,
+    ].join("\n");
+
+    const encodedSubject = encodeURIComponent(subject);
+    const encodedBody = encodeURIComponent(body);
+
+    const mailtoUrl = `mailto:codacoding.dev@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=codacoding.dev@gmail.com&su=${encodedSubject}&body=${encodedBody}`;
+
+    return { mailtoUrl, gmailUrl };
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    const { mailtoUrl, gmailUrl } = buildEmailLinks();
     setSubmitted(true);
+
+    if (typeof window !== "undefined") {
+      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobileDevice) {
+        window.location.href = mailtoUrl;
+      } else {
+        window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      }
+    }
   };
+
+  const { mailtoUrl, gmailUrl } = buildEmailLinks();
 
   return (
     <main className="min-h-screen bg-[#fafafa] text-slate-900 font-sans selection:bg-[#0575b5] selection:text-white relative flex flex-col">
@@ -67,19 +108,28 @@ export default function ContactPage() {
             <div className="mx-auto max-w-2xl rounded-2xl border border-[#0575b5]/25 bg-white p-8 sm:p-12 text-center shadow-sm">
               <CheckCircle2 className="mx-auto mb-4 h-14 w-14 text-[#0575b5]" />
               <h2 className="text-xl sm:text-2xl font-normal text-slate-900 mb-3">
-                Thank you, {name || "Partner"}!
+                Ready to send, {name || "Partner"}!
               </h2>
               <p className="text-base sm:text-lg text-slate-600 font-light leading-relaxed mb-6">
-                We&apos;ve received your consultation details. Our team will reach out shortly at{" "}
-                <span className="font-normal text-slate-900">{email}</span>, or you can email us directly at{" "}
-                <a
-                  href="mailto:codacoding.dev@gmail.com"
-                  className="text-[#0575b5] underline underline-offset-4 hover:opacity-80"
-                >
-                  codacoding.dev@gmail.com
-                </a>
-                .
+                Your consultation details have been prefilled for{" "}
+                <span className="font-normal text-slate-900">codacoding.dev@gmail.com</span>. If your mail app didn&apos;t open automatically, choose an option below:
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-4 mb-6">
+                <a
+                  href={gmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-[#0575b5] px-7 py-2.5 text-base font-normal text-white transition hover:bg-[#04649b]"
+                >
+                  Open in Gmail
+                </a>
+                <a
+                  href={mailtoUrl}
+                  className="rounded-full border border-slate-300 px-7 py-2.5 text-base font-normal text-slate-800 transition hover:border-[#0575b5] hover:text-[#0575b5]"
+                >
+                  Open in Mail App
+                </a>
+              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -94,9 +144,9 @@ export default function ContactPage() {
                   setBudget("");
                   setMessage("");
                 }}
-                className="rounded-full bg-[#0575b5] px-7 py-2.5 text-base font-normal text-white transition hover:bg-[#04649b] cursor-pointer"
+                className="text-sm font-light text-slate-500 underline underline-offset-4 hover:text-slate-800 cursor-pointer"
               >
-                Submit Another Request
+                Edit or Submit Another Request
               </button>
             </div>
           ) : (
