@@ -61,33 +61,33 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#021b2b] text-white overflow-hidden">
+    <footer className="relative bg-[#021b2b] text-white overflow-hidden font-sans">
       {/* Transparent Dim Content Layer over Background Video */}
       <div className="relative z-20 w-full max-w-7xl mx-auto px-5 py-16 sm:px-8">
         <div className="z-20 grid grid-cols-1 gap-8 sm:grid-cols-2">
           {/* Left Column: Contact Info, Tagline & Socials */}
           <div>
             <p>
-              <span className="uppercase tracking-wide text-white">Contact us</span>
+              <span className="uppercase tracking-wide text-sm font-light text-white/80">Contact us</span>
               <Link
                 href="tel:+917462022293"
-                className="block text-lg font-medium text-white hover:opacity-75 sm:text-3xl transition-opacity"
+                className="block text-xl font-normal tracking-tight text-white hover:opacity-75 sm:text-3xl transition-opacity"
               >
                 +917462022293
               </Link>
             </p>
 
             <p className="my-4">
-              <span className="uppercase tracking-wide text-white">Email Us</span>
+              <span className="uppercase tracking-wide text-sm font-light text-white/80">Email Us</span>
               <Link
                 href="mailto:codacoding.dev@gmail.com"
-                className="block text-lg font-medium text-white hover:opacity-75 md:text-2xl transition-opacity"
+                className="block text-xl font-normal tracking-tight text-white hover:opacity-75 md:text-2xl transition-opacity"
               >
                 codacoding.dev@gmail.com
               </Link>
             </p>
 
-            <p className="mt-8 max-w-md text-sm leading-relaxed text-white/85">
+            <p className="mt-8 max-w-md text-base font-light leading-relaxed text-white/85">
               Building scalable software, intelligent AI workflows, and resilient cloud foundations for ambitious teams worldwide.
             </p>
 
@@ -111,8 +111,8 @@ export default function Footer() {
           {/* Right Column: Services & Company Links */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="font-medium">Services</p>
-              <ul className="mt-6 space-y-4 text-sm">
+              <p className="text-lg font-normal tracking-tight text-white">Services</p>
+              <ul className="mt-6 space-y-4 text-base font-light text-white/90">
                 <li>
                   <Link href="#work" className="transition hover:opacity-75">
                     Cloud &amp; DevOps
@@ -147,8 +147,8 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="font-medium">Company</p>
-              <ul className="mt-6 space-y-4 text-sm">
+              <p className="text-lg font-normal tracking-tight text-white">Company</p>
+              <ul className="mt-6 space-y-4 text-base font-light text-white/90">
                 <li>
                   <Link href="#about" className="transition hover:opacity-75">
                     About
@@ -170,7 +170,7 @@ export default function Footer() {
         {/* Bottom Legal & Copyright Bar */}
         <div className="mt-12 border-t border-gray-100/40 pt-12">
           <div className="sm:flex sm:items-center sm:justify-between">
-            <ul className="flex flex-wrap items-center gap-4 text-sm">
+            <ul className="flex flex-wrap items-center gap-4 text-sm font-light">
               <li>
                 <Link
                   href="#work"
@@ -190,7 +190,7 @@ export default function Footer() {
               </li>
             </ul>
 
-            <p className="mt-8 text-sm text-white sm:mt-0">
+            <p className="mt-8 text-sm font-light text-white sm:mt-0">
               © 2026. CodaCoding Solutions. All rights reserved.
             </p>
           </div>
