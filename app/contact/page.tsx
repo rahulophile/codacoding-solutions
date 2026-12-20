@@ -38,27 +38,27 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#fafafa] text-slate-900 selection:bg-[#0575b5] selection:text-white relative flex flex-col">
+    <main className="min-h-screen bg-[#fafafa] text-slate-900 font-sans selection:bg-[#0575b5] selection:text-white relative flex flex-col">
       <Navbar />
 
       <div className="flex-1 overflow-hidden bg-[#fafafa] pt-28 pb-16 sm:pt-36 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 relative">
-          {/* Header with "Let's Grow" Watermark */}
-          <div className="relative flex flex-col items-center text-center py-14 sm:py-20 mb-6">
+          {/* Header with "Let's Grow" Watermark (matching Services & Portfolio typography) */}
+          <div className="relative flex flex-col items-center text-center py-12 sm:py-16 mb-10 sm:mb-14">
             <span
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center whitespace-nowrap text-[160px] sm:text-[240px] xl:text-[300px] font-extrabold text-gray-400/20 blur-[1px] leading-none tracking-tight select-none pointer-events-none z-0"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center whitespace-nowrap text-[140px] sm:text-[220px] xl:text-[280px] font-bold text-slate-200/50 leading-none tracking-tight select-none pointer-events-none z-0"
               aria-hidden="true"
             >
               Let&apos;s Grow
             </span>
 
-            <h1 className="relative z-10 text-[clamp(3.75rem,10vw,9rem)] font-normal tracking-tight text-slate-900 leading-[1.02] mb-6">
+            <h1 className="relative z-10 text-[clamp(3.5rem,9.5vw,7.5rem)] font-normal tracking-tight text-slate-900 leading-[1.02] mb-6">
               Unlock Your
               <br />
               <span className="text-[#0575b5]">Growth Potential</span>
             </h1>
 
-            <p className="relative z-10 mx-auto max-w-2xl text-lg sm:text-xl xl:text-2xl text-slate-600 font-light leading-relaxed">
+            <p className="relative z-10 mx-auto max-w-2xl text-base sm:text-lg text-slate-600 font-light leading-relaxed">
               Struggling to reach your business goals? Let CodaCoding be your partner in success. Answer a few quick questions and we&apos;ll tailor a free consultation to help you achieve breakthrough results.
             </p>
           </div>
@@ -66,12 +66,12 @@ export default function ContactPage() {
           {submitted ? (
             <div className="mx-auto max-w-2xl rounded-2xl border border-[#0575b5]/25 bg-white p-8 sm:p-12 text-center shadow-sm">
               <CheckCircle2 className="mx-auto mb-4 h-14 w-14 text-[#0575b5]" />
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 mb-3">
+              <h2 className="text-xl sm:text-2xl font-normal text-slate-900 mb-3">
                 Thank you, {name || "Partner"}!
               </h2>
               <p className="text-base sm:text-lg text-slate-600 font-light leading-relaxed mb-6">
                 We&apos;ve received your consultation details. Our team will reach out shortly at{" "}
-                <span className="font-medium text-slate-800">{email}</span>, or you can email us directly at{" "}
+                <span className="font-normal text-slate-900">{email}</span>, or you can email us directly at{" "}
                 <a
                   href="mailto:codacoding.dev@gmail.com"
                   className="text-[#0575b5] underline underline-offset-4 hover:opacity-80"
@@ -94,7 +94,7 @@ export default function ContactPage() {
                   setBudget("");
                   setMessage("");
                 }}
-                className="rounded-full bg-[#0575b5] px-7 py-2.5 text-base font-medium text-white transition hover:bg-[#04649b] cursor-pointer"
+                className="rounded-full bg-[#0575b5] px-7 py-2.5 text-base font-normal text-white transition hover:bg-[#04649b] cursor-pointer"
               >
                 Submit Another Request
               </button>
@@ -102,73 +102,73 @@ export default function ContactPage() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="flex w-full flex-wrap gap-5"
+              className="flex w-full flex-wrap gap-x-8 gap-y-8 sm:gap-y-10"
             >
               {/* Name */}
-              <label className="relative block w-full rounded-md border border-gray-200 px-3 py-2.5 shadow-sm focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-0.625rem)]">
+              <label className="relative block w-full rounded-md border border-slate-200 px-3 py-2.5 focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-1rem)]">
                 <input
                   type="text"
                   id="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="peer w-full border-none bg-transparent p-1 text-lg sm:text-xl text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
+                  className="peer w-full border-none bg-transparent p-1 text-base sm:text-lg font-light text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
                   placeholder="Name"
                 />
-                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm text-gray-600 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
+                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm font-light text-slate-500 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
                   Name
                 </span>
               </label>
 
               {/* Email */}
-              <label className="relative block w-full rounded-md border border-gray-200 px-3 py-2.5 shadow-sm focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-0.625rem)]">
+              <label className="relative block w-full rounded-md border border-slate-200 px-3 py-2.5 focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-1rem)]">
                 <input
                   type="email"
                   id="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="peer w-full border-none bg-transparent p-1 text-lg sm:text-xl text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
+                  className="peer w-full border-none bg-transparent p-1 text-base sm:text-lg font-light text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
                   placeholder="Email"
                 />
-                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm text-gray-600 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
+                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm font-light text-slate-500 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
                   Email
                 </span>
               </label>
 
               {/* Phone No. */}
-              <label className="relative block w-full rounded-md border border-gray-200 px-3 py-2.5 shadow-sm focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-0.625rem)]">
+              <label className="relative block w-full rounded-md border border-slate-200 px-3 py-2.5 focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-1rem)]">
                 <input
                   type="tel"
                   id="phoneNumber"
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
-                  className="peer w-full border-none bg-transparent p-1 text-lg sm:text-xl text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
+                  className="peer w-full border-none bg-transparent p-1 text-base sm:text-lg font-light text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
                   placeholder="Phone No."
                 />
-                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm text-gray-600 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
+                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm font-light text-slate-500 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
                   Phone No.
                 </span>
               </label>
 
               {/* Website or Social Media Link */}
-              <label className="relative block w-full rounded-md border border-gray-200 px-3 py-2.5 shadow-sm focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-0.625rem)]">
+              <label className="relative block w-full rounded-md border border-slate-200 px-3 py-2.5 focus-within:border-[#0575b5] focus-within:ring-1 focus-within:ring-[#0575b5] md:w-[calc(50%-1rem)]">
                 <input
                   type="text"
                   id="url"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  className="peer w-full border-none bg-transparent p-1 text-lg sm:text-xl text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
+                  className="peer w-full border-none bg-transparent p-1 text-base sm:text-lg font-light text-slate-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0"
                   placeholder="Website Link or any Social Media Link"
                 />
-                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm text-gray-600 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
+                <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-[#fafafa] px-1 text-sm font-light text-slate-500 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-focus:top-0 peer-focus:text-sm peer-focus:text-[#0575b5]">
                   Website Link or any Social Media Link
                 </span>
               </label>
 
               {/* Domain / Expertise */}
               <div className="w-full">
-                <label htmlFor="domain" className="block text-lg sm:text-xl font-medium text-gray-700">
+                <label htmlFor="domain" className="block text-xl sm:text-2xl font-normal text-slate-900 mb-2">
                   What&apos;s your area of expertise or domain?
                 </label>
                 <input
@@ -177,18 +177,18 @@ export default function ContactPage() {
                   value={domain}
                   onChange={(e) => setDomain(e.target.value)}
                   placeholder="Education / Medical / Hospitality / SaaS"
-                  className="mt-2 w-full rounded-md border border-gray-200 px-3 py-2.5 text-lg sm:text-xl text-slate-900 shadow-sm focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
+                  className="w-full rounded-md border border-slate-200 bg-transparent px-3 py-2.5 text-base sm:text-lg font-light text-slate-900 placeholder:text-slate-400 focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
                 />
               </div>
 
               {/* Services Interested In */}
               <div className="w-full">
-                <p className="block text-lg sm:text-xl font-medium text-gray-700 mb-3">
+                <p className="block text-xl sm:text-2xl font-normal text-slate-900 mb-4">
                   What services are you interested in?
                 </p>
                 <fieldset>
                   <legend className="sr-only">What services are you interested in?</legend>
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     {SERVICE_OPTIONS.map((service) => (
                       <label
                         key={service.id}
@@ -200,20 +200,22 @@ export default function ContactPage() {
                           id={service.id}
                           checked={selectedServices.includes(service.label)}
                           onChange={() => toggleService(service.label)}
-                          className="size-4 rounded border-gray-300 text-[#0575b5] focus:ring-[#0575b5]"
+                          className="size-4 rounded border-slate-300 text-[#0575b5] focus:ring-[#0575b5]"
                         />
-                        <strong className="font-medium text-gray-900">{service.label}</strong>
+                        <span className="text-base sm:text-lg font-light text-slate-600 leading-relaxed">
+                          {service.label}
+                        </span>
                       </label>
                     ))}
 
-                    <label htmlFor="other" className="flex flex-wrap cursor-pointer items-center gap-2 pt-1">
-                      <strong className="font-medium text-gray-900">Other :</strong>
+                    <label htmlFor="other" className="flex flex-wrap cursor-pointer items-center gap-3 pt-1">
+                      <span className="text-base sm:text-lg font-light text-slate-600">Other :</span>
                       <input
                         type="text"
                         id="other"
                         value={otherService}
                         onChange={(e) => setOtherService(e.target.value)}
-                        className="rounded-md border border-gray-200 px-3 py-1 text-base text-slate-900 focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
+                        className="rounded-md border border-slate-200 bg-transparent px-3 py-1.5 text-base font-light text-slate-900 placeholder:text-slate-400 focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
                         placeholder="Write Other Service"
                       />
                     </label>
@@ -223,7 +225,7 @@ export default function ContactPage() {
 
               {/* Budget */}
               <div className="w-full">
-                <label htmlFor="budget" className="block text-lg sm:text-xl font-medium text-gray-700">
+                <label htmlFor="budget" className="block text-xl sm:text-2xl font-normal text-slate-900 mb-2">
                   Do you have a specific budget in mind?
                 </label>
                 <input
@@ -232,13 +234,13 @@ export default function ContactPage() {
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
                   placeholder="100000 INR"
-                  className="mt-2 w-full rounded-md border border-gray-200 px-3 py-2.5 text-lg sm:text-xl text-slate-900 shadow-sm focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
+                  className="w-full rounded-md border border-slate-200 bg-transparent px-3 py-2.5 text-base sm:text-lg font-light text-slate-900 placeholder:text-slate-400 focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
                 />
               </div>
 
               {/* Message */}
               <div className="w-full">
-                <label htmlFor="message" className="block text-lg sm:text-xl font-medium text-gray-700">
+                <label htmlFor="message" className="block text-xl sm:text-2xl font-normal text-slate-900 mb-2">
                   Any Message you want to leave for us?
                 </label>
                 <textarea
@@ -247,13 +249,13 @@ export default function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Message"
-                  className="mt-2 w-full rounded-md border border-gray-200 px-3 py-2.5 text-lg sm:text-xl text-slate-900 shadow-sm focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
+                  className="w-full rounded-md border border-slate-200 bg-transparent px-3 py-2.5 text-base sm:text-lg font-light text-slate-900 placeholder:text-slate-400 focus:border-[#0575b5] focus:outline-none focus:ring-1 focus:ring-[#0575b5]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="mx-auto my-4 rounded-full bg-[#0575b5] px-8 py-3 text-xl sm:text-2xl font-medium text-white transition-all hover:bg-[#04649b] hover:shadow-xl cursor-pointer"
+                className="mx-auto my-4 rounded-full bg-[#0575b5] px-8 py-3 text-lg sm:text-xl font-normal text-white transition-all hover:bg-[#04649b] hover:shadow-xl cursor-pointer"
               >
                 Get Free Consultation
               </button>
