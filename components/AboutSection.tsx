@@ -25,12 +25,15 @@ class WebGLErrorBoundary extends Component<
 }
 
 // Dynamically import Globe (Three.js cannot run in SSR)
-const Globe = dynamic(() => import("react-globe.gl").then((m) => m.default), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full aspect-square max-w-[480px] rounded-full bg-gradient-to-br from-slate-100 to-slate-200 animate-pulse" />
-  ),
-});
+const Globe = dynamic(
+  () => import("react-globe.gl").then((m) => m.default as React.ComponentType<any>),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full aspect-square max-w-[480px] rounded-full bg-gradient-to-br from-slate-100 to-slate-200 animate-pulse" />
+    ),
+  }
+);
 
 // WebGL 3D Globe with actual country outlines, grid, and glowing location markers
 function InteractiveGlobe() {
